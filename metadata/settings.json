@@ -1,0 +1,47 @@
+{
+  "settings": [
+    {
+      "id": 0,
+      "label": "System Mode",
+      "address": "0x0",
+      "mask": "0xFFFFFFFE",
+      "type": "list",
+      "default": "0x1",
+      "items": [
+        {
+          "label": "AES",
+          "value": "0x0"
+        },
+        {
+          "label": "MVS",
+          "value": "0x1"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "Screen",
+      "address": "0x0",
+      "mask": "0xFFFFFF3F",
+      "type": "list",
+      "default": "0x0",
+      "items": [
+        {
+          "label": "Aspect (Default)",
+          "value": "0x0"
+        },
+        {
+          "label": "Fullscreen",
+          "value": "0x40"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "label": "Reset",
+      "address": "0x2000",
+      "type": "action",
+      "value": "0x1"
+    }
+  ]
+}

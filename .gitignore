@@ -1,0 +1,9 @@
+out/
+build/
+*.bit
+*.log
+*.jou
+*.str
+.Xil/
+__pycache__/
+*.pyc

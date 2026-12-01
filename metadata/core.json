@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "id": "yank.NeoGeo",
+    "name": "SNK Neo Geo",
+    "author": "Furrtek, MiSTer, yank",
+    "version": "1.0.0",
+    "release_date": "2026-12-01",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/yankaihero/gamebub-mvs"
+  },
+  "bitstreams": [
+    {
+      "target": "gamebub_rev4",
+      "filename": "MvsCore-gamebub_rev4.bit"
+    }
+  ],
+  "min_firmware": "1.1.0-beta4"
+}

@@ -1,0 +1,58 @@
+{
+  "files": [
+    {
+      "id": 0,
+      "label": "Neo Geo ROM",
+      "extensions": [
+        "neo"
+      ],
+      "user_selected": true,
+      "optional": false,
+      "read_only": true,
+      "address": "0x10000000",
+      "max_size": "0x04000000"
+    },
+    {
+      "id": 1,
+      "label": "System BIOS",
+      "extensions": [
+        "rom",
+        "sp1",
+        "bin"
+      ],
+      "user_selected": true,
+      "optional": false,
+      "read_only": true,
+      "address": "0x20000000",
+      "max_size": "0x00020000"
+    },
+    {
+      "id": 2,
+      "label": "System SFIX",
+      "extensions": [
+        "sfix",
+        "bin",
+        "rom"
+      ],
+      "user_selected": true,
+      "optional": false,
+      "read_only": true,
+      "address": "0x21000000",
+      "max_size": "0x00020000"
+    },
+    {
+      "id": 3,
+      "label": "Zoom Table",
+      "extensions": [
+        "lo",
+        "bin",
+        "rom"
+      ],
+      "user_selected": true,
+      "optional": false,
+      "read_only": true,
+      "address": "0x22000000",
+      "max_size": "0x00020000"
+    }
+  ]
+}
