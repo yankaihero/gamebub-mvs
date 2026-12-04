@@ -456,6 +456,7 @@ module mvs_gamebub_top (
     .CLK_48M         (clk48),
     .RUN_EN          (mvs_run_enable),
     .SYSTEM_MVS      (user_reg_0[0]),
+    .DIPSW           ({1'b1, ~user_reg_0[11], 5'b11111, ~user_reg_0[10]}),
     .CART_CFG        (cart_cfg),
     .P2_MASK         (p2_mask),
     .CROM_BASE       (crom_base),

@@ -274,6 +274,10 @@ class HandheldTop[T <: Core](coreFactory: () => T, revision: Revision) extends M
   val coreHostInterface = Wire(new MemoryInterface(addressWidth = 32, dataWidth = 32))
   val coreCommandHost = Wire(new HostV0.CommandChannel)
   val coreCommandCore = Wire(new HostV0.CommandChannel)
+  val regScanlines = RegInit(0.U(2.W))
+  when (coreHostInterface.enable && coreHostInterface.write && coreHostInterface.address === 0.U) {
+    regScanlines := coreHostInterface.dataWrite(9, 8)
+  }
   core.getInterface("host") match {
     case Some(host: HostV0) => {
       coreHostInterface.unsafe :<>= host.mem.unsafe
@@ -652,8 +656,32 @@ class HandheldTop[T <: Core](coreFactory: () => T, revision: Revision) extends M
     val overlayInBounds = Wire(Bool())
     val videoOutput = ColorRGB(8, 8, 8).make(r = 0, g = 0, b = 0)
     val darkenVideo = XpmCdcSingle(clock, controlVideoFilter.darken)
+    val scanlinesMode = Cat(
+      XpmCdcSingle(clock, regScanlines(1)),
+      XpmCdcSingle(clock, regScanlines(0))
+    )
     when (framebufferInBounds) {
-      val color = framebufferColor.convertTo(videoOutput)
+      val rawColor = framebufferColor.convertTo(videoOutput)
+      val color = Wire(ColorRGB(8, 8, 8))
+      when (videoY(0) && scanlinesMode =/= 0.U) {
+        color.r := MuxLookup(scanlinesMode, rawColor.r)(Seq(
+          1.U -> (rawColor.r - (rawColor.r >> 2)),
+          2.U -> (rawColor.r >> 1),
+          3.U -> (rawColor.r >> 2)
+        ))
+        color.g := MuxLookup(scanlinesMode, rawColor.g)(Seq(
+          1.U -> (rawColor.g - (rawColor.g >> 2)),
+          2.U -> (rawColor.g >> 1),
+          3.U -> (rawColor.g >> 2)
+        ))
+        color.b := MuxLookup(scanlinesMode, rawColor.b)(Seq(
+          1.U -> (rawColor.b - (rawColor.b >> 2)),
+          2.U -> (rawColor.b >> 1),
+          3.U -> (rawColor.b >> 2)
+        ))
+      } .otherwise {
+        color := rawColor
+      }
       when (darkenVideo) {
         videoOutput.r := color.r >> 1
         videoOutput.g := color.g >> 1
@@ -765,17 +793,22 @@ class HandheldTop[T <: Core](coreFactory: () => T, revision: Revision) extends M
 
       // Scale and center framebuffer without output video.
       val videoScale = (screenWidth / videoWidth).min(screenHeight / videoHeight)
-      val videoOffsetX = (screenWidth - (videoWidth * videoScale)) / 2 + revision.displayOffsetX
+      val targetW = if (videoWidth == 384 && screenWidth == 800) 720 else (videoWidth * videoScale)
+      val videoOffsetX = ((screenWidth - targetW) / 2 + revision.displayOffsetX).max(0)
       val videoOffsetY = (screenHeight - (videoHeight * videoScale)) / 2
       val framebufferReadDelay = 3 /* reading */ + videoFilterLatency
       val framebufferReadDelayX = if (revision.displayRotate) 0 else framebufferReadDelay
       val framebufferReadDelayY = if (revision.displayRotate) framebufferReadDelay else 0
+      val srcX = if (videoWidth == 384 && screenWidth == 800) {
+        (((dpiX - videoOffsetX.U + framebufferReadDelayX.U) * 1092.U) >> 11)
+      } else {
+        (dpiX - videoOffsetX.U + framebufferReadDelayX.U) / videoScale.U
+      }
       framebufferReadAddress :=
-        (((dpiY - videoOffsetY.U + framebufferReadDelayY.U) / videoScale.U) * videoWidth.U) +
-          ((dpiX - videoOffsetX.U + framebufferReadDelayX.U) / videoScale.U)
+        (((dpiY - videoOffsetY.U + framebufferReadDelayY.U) / videoScale.U) * videoWidth.U) + srcX
       framebufferInBounds :=
         dpiX >= videoOffsetX.U &&
-        dpiX < (videoOffsetX + (videoWidth * videoScale)).U &&
+        dpiX < (videoOffsetX + targetW).U &&
         dpiY >= videoOffsetY.U &&
         dpiY < (videoOffsetY + (videoHeight * videoScale)).U
 

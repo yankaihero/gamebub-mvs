@@ -3,7 +3,8 @@
 module mvs_system (
     input  wire        CLK_48M,
     input  wire        RUN_EN,          // 1 = run core, 0 = hold in reset
-    input  wire        SYSTEM_MVS,      // 1 = MVS (Arcade), 0 = AES (Console)
+    input  wire        SYSTEM_MVS,
+    input  logic [7:0]  DIPSW,      // 1 = MVS (Arcade), 0 = AES (Console)
     input  wire [31:0] CART_CFG,
 
     // Cartridge geometry from neo_loader
@@ -414,7 +415,7 @@ module mvs_system (
         .CLK(CLK_48M), .nRESET(nRESET),
         .nDIPRD0(nDIPRD0), .nDIPRD1(nDIPRD1),
         .nBITW0(nBITW0), .nBITWD0(nBITWD0),
-        .DIPSW(8'hFF),
+        .DIPSW(DIPSW),
         .COIN1(COIN1_N), .COIN2(COIN2_N),
         .M68K_ADDR(M68K_ADDR[7:4]), .M68K_DATA(M68K_DATA[7:0]),
         .SYSTEMB(~nSYSTEM_G),

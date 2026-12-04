@@ -37,6 +37,68 @@
       ]
     },
     {
+      "id": 5,
+      "label": "CRT Scanlines",
+      "address": "0x0",
+      "mask": "0xFFFFFCFF",
+      "type": "list",
+      "default": "0x0",
+      "items": [
+        {
+          "label": "Off",
+          "value": "0x0"
+        },
+        {
+          "label": "25%",
+          "value": "0x100"
+        },
+        {
+          "label": "50%",
+          "value": "0x200"
+        },
+        {
+          "label": "75%",
+          "value": "0x300"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "label": "Test Menu (Soft DIP)",
+      "address": "0x0",
+      "mask": "0xFFFFFBFF",
+      "type": "list",
+      "default": "0x0",
+      "items": [
+        {
+          "label": "Off",
+          "value": "0x0"
+        },
+        {
+          "label": "On (Reset to Enter)",
+          "value": "0x400"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "label": "Free Play",
+      "address": "0x0",
+      "mask": "0xFFFFF7FF",
+      "type": "list",
+      "default": "0x0",
+      "items": [
+        {
+          "label": "Off",
+          "value": "0x0"
+        },
+        {
+          "label": "On",
+          "value": "0x800"
+        }
+      ]
+    },
+    {
       "id": 15,
       "label": "Reset",
       "address": "0x2000",
